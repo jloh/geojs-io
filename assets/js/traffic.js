@@ -53,11 +53,18 @@ window.traffic_data = function (traffic_levels) {
             color: gridColor
           },
           ticks: {
-            autoSkipPadding: 0,
+            // Chart.js 4 works out how many labels to skip from the number of days, Chart.js 2 from one fewer.
+            // For our 60 days that's the same as a label being ~1.8% (0.262px) smaller
+            autoSkipPadding: -0.262,
             padding: -4.63
           }
         },
         y: {
+          // Chart.js 4 rebuilds these ticks after the x axis has taken its space, so small screens get fewer.
+          // Chart.js 2 only ever used the full chart height. Chart.js sets the real height again afterwards
+          beforeBuildTicks: axis => {
+            axis.height = axis.chart.height;
+          },
           title: {
             display: true,
             text: 'Requests/day (in millions)',
@@ -71,7 +78,7 @@ window.traffic_data = function (traffic_levels) {
             color: gridColor
           },
           ticks: {
-            autoSkipPadding: 0,
+            autoSkip: false,
             padding: 0,
             callback: value => value / 1000000 + 'm'
           }
@@ -91,6 +98,12 @@ window.traffic_data = function (traffic_levels) {
           caretPadding: 10,
           caretSize: 0,
           displayColors: false,
+          // Like Chart.js 2, go below or above points within a tooltip's height (39px) of the top or bottom.
+          // Chart.js 4 only does so within half of that, which is what returning undefined falls back to
+          yAlign: ({ chart, tooltip }) => {
+            const y = tooltip.dataPoints[0].element.y;
+            return y < 39 ? 'top' : y > chart.height - 39 ? 'bottom' : undefined;
+          },
           callbacks: {
             label: item => item.parsed.y.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' requests'
           }
