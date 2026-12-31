@@ -90,6 +90,9 @@
 
 .sponsorlogo {
   max-width: 450px;
+  // Bulma 1 makes .image img a block, which text-align no longer centres
+  margin-left: auto;
+  margin-right: auto;
 }
 
 // Override selection colour
