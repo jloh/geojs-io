@@ -14,28 +14,19 @@ This endpoint contains geographical information about an IP, such as its latitud
 
 ## URIs
 
-{{% table %}}
 | Type  | URI |
 | ----- | --- |
 | JSON  | `https://get.geojs.io/v1/ip/geo.json` <br> `https://get.geojs.io/v1/ip/geo/{ip address}.json` |
 | JSONP | `https://get.geojs.io/v1/ip/geo.js` <br> `https://get.geojs.io/v1/ip/geo/{ip address}.js` |
 
-{{% /table %}}
-
 ## Query Parameters
-
-{{% table %}}
 
 | Paramater  | Default | Description                              | Endpoint        |
 | ---------- | ------- | ---------------------------------------- | --------------- |
 | `ip`       | None    | Allows searching of multiple IPs at once | All             |
 | `callback` | `geoip` | JSONP callback                           | `/v1/ip/geo.js` |
 
-{{% /table %}}
-
 ## Properties
-
-{{% table %}}
 
 | Property            | Type | Description | Example |
 | ------------------- | ---- | ----------- | ------- |
@@ -53,8 +44,6 @@ This endpoint contains geographical information about an IP, such as its latitud
 | `organization_name` | String  | The organization that the IP is registered to (Note: `Unknown` is returned when this field is unknown) | `Google LLC` |
 | `asn`               | Integer | The [autonomous system number](http://en.wikipedia.org/wiki/Autonomous_system_(Internet)) associated with the IP address (Note: `64512` is returned when the ASN is unknown) | `15169` |
 | `organization`      | String  | The ASN and organization field combined (Note: this field is depricated) | `AS15169 Google LLC` |
-
-{{% /table %}}
 
 ## Examples
 

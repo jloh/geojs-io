@@ -12,7 +12,6 @@ This endpoint returns the country of the requesting IP. It has multiple plain te
 
 ## URIs
 
-{{% table %}}
 | Type  | URI |
 | ----- | --- |
 | Plain text  | `https://get.geojs.io/v1/ip/country{/ip address}` |
@@ -20,22 +19,14 @@ This endpoint returns the country of the requesting IP. It has multiple plain te
 | JSON  | `https://get.geojs.io/v1/ip/country.json` <br> `https://get.geojs.io/v1/ip/country/{ip address}.json` |
 | JSONP | `https://get.geojs.io/v1/ip/country.js` <br> `https://get.geojs.io/v1/ip/country/{ip address}.js` |
 
-{{% /table %}}
-
 ## Query Parameters
-
-{{% table %}}
 
 | Paramater  | Default | Description                              | Endpoint            |
 | ---------- | ------- | ---------------------------------------- | ------------------- |
 | `ip`       | None    | Allows searching of multiple IPs at once | All                 |
 | `callback` | `countryip` | JSONP callback                           | `/v1/ip/country.js` |
 
-{{% /table %}}
-
 ## Properties
-
-{{% table %}}
 
 | Property    | Type    | Description               | Example         |
 | ------------| ------- | ------------------------- | --------------- |
@@ -43,8 +34,6 @@ This endpoint returns the country of the requesting IP. It has multiple plain te
 | `country`   | String  | Two letter [country code](https://dev.maxmind.com/geoip/legacy/codes/iso3166/) | `US`            |
 | `country_3` | String  | Three letter country code | `USA`           |
 | `name`      | String  | Country name in English   | `United States` |
-
-{{% /table %}}
 
 
 ## Examples
