@@ -1,3 +1,27 @@
+@use "bulma/sass/utilities/mixins" as bulma;
+
+// Bulma 1 picks text colours by contrast, which puts dark text on our brand colours, and darkens links. Keep
+// white text and our link colour
+:root {
+  --bulma-primary-invert-l: 100%;
+  --bulma-link-invert-l: 100%;
+  --bulma-info-invert-l: 100%;
+  --bulma-success-invert-l: 100%;
+  --bulma-danger-invert-l: 100%;
+  --bulma-link-on-scheme-l: 53%;
+}
+
+// Darker brand colours in dark mode, and the lighter link colour Bulma 1 picks for it
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bulma-primary-l: 31%;
+    --bulma-info-l: 43%;
+    --bulma-success-l: 38%;
+    --bulma-danger-l: 51%;
+    --bulma-link-on-scheme-l: 63%;
+  }
+}
+
 // Bulma fiddles with a whole lot of styles so reset them to fix it
 // https://github.com/jgthms/bulma/issues/1708
 .content .tag,
@@ -15,7 +39,7 @@
   margin: inherit;
 }
 
-// Bulma 0.9 dropped its .highlight styles, which Hugo's code blocks rely on
+// Bulma has no .highlight styles, which Hugo's code blocks rely on
 .highlight {
   max-width: 100%;
   overflow: hidden;
@@ -31,27 +55,36 @@
   }
 }
 
-// Bulma 0.9 lets this inherit, which centres newsletter errors in the footer
+// Bulma lets this inherit, which centres newsletter errors in the footer
 .control {
   text-align: left;
 }
 
-// Bulma 0.9 treats keyboard focus in the navbar like hover: it highlights links,
-// with a white background in dark mode as bulma-prefers-dark has no focus styles,
-// and opens dropdowns. Keep that to hover only
-a.navbar-item,
-.navbar-link {
-  &:focus:not(:hover) {
-    background-color: transparent;
-    color: inherit;
+// Bulma 1 stopped making tables in content full width, and spacing out figures that have a class
+.content {
+  table {
+    width: 100%;
+  }
+
+  figure {
+    margin-left: 2em;
+    margin-right: 2em;
+    text-align: center;
+
+    &:not(:first-child) {
+      margin-top: 2em;
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 2em;
+    }
   }
 }
 
-@include from($navbar-breakpoint) {
-  .navbar.is-spaced .navbar-item.is-hoverable:focus-within:not(:hover) .navbar-dropdown {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-5px);
+// main.js checks for display: block to tell if the burger menu is in use
+@include bulma.touch {
+  .navbar-burger {
+    display: block;
   }
 }
 

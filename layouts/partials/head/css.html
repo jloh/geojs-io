@@ -1,4 +1,4 @@
-{{- /* Bulma 0.9 needs @import and uses syntax Dart Sass deprecates, drop both silence options once it's upgraded */ -}}
-{{- $options := (dict "targetPath" "css/main.css" "outputStyle" "compressed" "enableSourceMap" true "includePaths" (slice "node_modules/bulma") "silenceDependencyDeprecations" true "silenceDeprecations" (slice "import")) -}}
+{{- /* Bulma 1.0.4 still uses the old Sass if() syntax, drop silenceDeprecations once a release stops doing so */ -}}
+{{- $options := (dict "targetPath" "css/main.css" "outputStyle" "compressed" "enableSourceMap" true "includePaths" (slice "node_modules") "silenceDeprecations" (slice "if-function")) -}}
 {{- $style := resources.Get "sass/main.scss" | css.Sass $options | resources.Fingerprint "sha512" -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">

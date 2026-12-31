@@ -1,47 +1,39 @@
 @charset "utf-8";
 
-// Bulma changed these defaults between 0.7.2 and 0.9.4, keep the 0.7.2 values
-// Colours
-$yellow: hsl(48, 100%, 67%);
-$green: hsl(141, 71%, 48%);
-$cyan: hsl(204, 86%, 53%);
-$blue: hsl(217, 71%, 53%);
-$red: hsl(348, 100%, 61%);
-$light-invert: hsl(0, 0%, 21%);
-$dark-invert: hsl(0, 0%, 96%);
-$code: $red;
-// Background and text of warning messages
-$warning-light: hsl(48, 100%, 98%);
-$warning-dark: hsl(48, 77%, 13.2%);
-// Page gutters, $gap also sets the desktop and up breakpoints
-$gap: 64px;
-$section-padding-desktop: 3rem 1.5rem;
-$hero-body-padding-tablet: 3rem 1.5rem;
-$hero-body-padding-large: 18rem 1.5rem;
-// Buttons and inputs
-$control-height: 2.25em;
-$control-padding-vertical: calc(0.375em - 1px);
-$control-padding-horizontal: calc(0.625em - 1px);
-$button-padding-vertical: calc(0.375em - 1px);
-$button-padding-horizontal: 0.75em;
-$input-shadow: inset 0 1px 2px hsla(0, 0%, 4%, 0.1);
-$input-icon-active-color: hsl(0, 0%, 48%);
-$textarea-padding: 0.625em;
-// Boxes
-$box-shadow: 0 2px 3px hsla(0, 0%, 4%, 0.1), 0 0 0 1px hsla(0, 0%, 4%, 0.1);
-$box-link-hover-shadow: 0 2px 3px hsla(0, 0%, 4%, 0.1), 0 0 0 1px $blue;
-
-// _utilities.scss has our own spacing helpers with the same names, so don't output Bulma's
-$spacing-shortcuts: ();
-
-@import "../../node_modules/bulma/bulma.sass";
-
-// Bulma now uses these names for its own shades, set them back to bulma-prefers-dark's defaults
-$primary-dark: hsl(171, 100%, 31%);
-$link-dark: hsl(209, 71%, 63%);
-
-@import "../../node_modules/bulma-prefers-dark/bulma-prefers-dark.sass";
-@import "syntax";
-@import "utilities";
-@import "fontawesome";
-@import "custom";
+@use "bulma/sass" with (
+  // Keep our colours, Bulma 1 changed these defaults
+  $yellow: hsl(48, 100%, 67%),
+  $green: hsl(141, 71%, 48%),
+  $cyan: hsl(204, 86%, 53%),
+  $blue: hsl(217, 71%, 53%),
+  $red: hsl(348, 100%, 61%),
+  // Neutral greys rather than Bulma 1's blue tinted ones
+  $scheme-h: 0,
+  $scheme-s: 0%,
+  $black: hsl(0, 0%, 4%),
+  $grey-darker: hsl(0, 0%, 21%),
+  $grey-dark: hsl(0, 0%, 29%),
+  $white-ter: hsl(0, 0%, 96%),
+  // System fonts, Bulma 1 prefers Inter and Inconsolata if they're installed
+  $family-sans-serif: (BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif),
+  // monospace is doubled up to stop browsers shrinking it to 13px
+  $family-monospace: (monospace, monospace),
+  $title-weight: 600,
+  $content-heading-weight: 600,
+  // Page gutters, $gap also sets the desktop and up breakpoints
+  $gap: 64px,
+  $hero-body-padding-large: 18rem 1.5rem,
+  // Bulma 1 makes both of these link coloured
+  $navbar-burger-color: var(--bulma-text),
+  $breadcrumb-item-active-color: var(--bulma-text-strong),
+  // Bulma 1's outline is black, which leaves the dropdown without an edge in dark mode
+  $navbar-dropdown-boxed-shadow: (0 0.5em 0.5em hsla(0, 0%, 4%, 0.1), 0 0 0 1px var(--bulma-border)),
+  // Bulma 1.0.4's default is the wrong shade in dark mode
+  $input-icon-color: var(--bulma-border),
+  // _utilities.scss has our own spacing helpers with the same names, so don't output Bulma's
+  $spacing-shortcuts: ()
+);
+@use "syntax";
+@use "utilities";
+@use "fontawesome";
+@use "custom";
