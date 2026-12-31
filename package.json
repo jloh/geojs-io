@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "GeoJS Website",
   "dependencies": {
-    "bulma": "^1.0.4"
+    "bulma": "^1.0.4",
+    "chart.js": "^4.6.4",
+    "chartjs-adapter-date-fns": "^3.0.0",
+    "date-fns": "^4.4.0"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

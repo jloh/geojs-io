@@ -47,10 +47,9 @@
   <script async src="https://get.geojs.io/v1/ip/geo.js"></script>
   {{ end }}
   {{ if .Params.charts }}
-  {{- $moment_js := resources.Get "js/moment.js" | resources.Minify | resources.Fingerprint "sha512" -}}
-  {{- $chart_js := resources.Get "js/chart.js" | resources.Minify | resources.Fingerprint "sha512" -}}
-  <script src="{{ $moment_js.RelPermalink }}"></script>
-  <script src="{{ $chart_js.RelPermalink }}"></script>
+  {{- $traffic_opts := dict "minify" true "target" "es2020" -}}
+  {{- $traffic_js := resources.Get "js/traffic.js" | js.Build $traffic_opts | resources.Fingerprint "sha512" -}}
+  <script src="{{ $traffic_js.RelPermalink }}"></script>
   <script src="https://w.geojs.io/traffic"></script>
   {{ end }}
 </body>
