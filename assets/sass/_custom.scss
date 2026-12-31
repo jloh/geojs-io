@@ -15,6 +15,46 @@
   margin: inherit;
 }
 
+// Bulma 0.9 dropped its .highlight styles, which Hugo's code blocks rely on
+.highlight {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+
+  &:not(:last-child) {
+    margin-bottom: 1.5rem;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow: auto;
+  }
+}
+
+// Bulma 0.9 lets this inherit, which centres newsletter errors in the footer
+.control {
+  text-align: left;
+}
+
+// Bulma 0.9 treats keyboard focus in the navbar like hover: it highlights links,
+// with a white background in dark mode as bulma-prefers-dark has no focus styles,
+// and opens dropdowns. Keep that to hover only
+a.navbar-item,
+.navbar-link {
+  &:focus:not(:hover) {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+@include from($navbar-breakpoint) {
+  .navbar.is-spaced .navbar-item.is-hoverable:focus-within:not(:hover) .navbar-dropdown {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-5px);
+  }
+}
+
 .sponsorlogo {
   max-width: 450px;
 }
