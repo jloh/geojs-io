@@ -1,13 +1,12 @@
 [build]
 [build.environment]
-  DART_SASS_VERSION = "2.3.0"
   HUGO_VERSION = "0.173.2"
 
 [context.production]
-  command = ". bin/install-dart-sass.sh && hugo --gc"
+  command = "hugo --gc"
 
 [context.deploy-preview]
-  command = ". bin/install-dart-sass.sh && hugo -b $DEPLOY_PRIME_URL -e preview"
+  command = "hugo -b $DEPLOY_PRIME_URL -e preview"
 
 [context.branch-deploy]
-  command = ". bin/install-dart-sass.sh && hugo -b $DEPLOY_PRIME_URL -e branch"
+  command = "hugo -b $DEPLOY_PRIME_URL -e branch"

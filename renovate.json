@@ -11,15 +11,6 @@
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver",
       "extractVersionTemplate": "^v(?<version>.+)$"
-    },
-    {
-      "customType": "regex",
-      "description": "Update the Dart Sass version Netlify builds with",
-      "managerFilePatterns": ["/^netlify\\.toml$/"],
-      "matchStrings": ["DART_SASS_VERSION\\s*=\\s*\"(?<currentValue>[^\"]+)\""],
-      "depNameTemplate": "sass/dart-sass",
-      "datasourceTemplate": "github-releases",
-      "versioningTemplate": "semver"
     }
   ]
 }
