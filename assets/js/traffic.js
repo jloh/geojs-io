@@ -31,7 +31,7 @@ window.traffic_data = function (traffic_levels) {
     options: {
       // This and the axis paddings below keep Chart.js 2's plot area and label positions
       layout: {
-        padding: { right: 8.52, bottom: 4.63 }
+        padding: { right: 8.52 }
       },
       hover: {
         mode: 'index'
@@ -39,6 +39,10 @@ window.traffic_data = function (traffic_levels) {
       scales: {
         x: {
           type: 'time',
+          // The negative tick padding below lifts the labels, give the axis that height back or their feet get clipped
+          afterFit: axis => {
+            axis.height += 4.63;
+          },
           time: {
             parser: 'dd/MM/yyyy',
             unit: 'day',
