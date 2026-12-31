@@ -3,7 +3,7 @@ description: "Contains all available geographical information about an IP"
 title: Geo
 draft: false
 features:
-  Text: No
+  Text: false
   JSON: Yes
   JSONP: Yes
 ---

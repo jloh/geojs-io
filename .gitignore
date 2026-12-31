@@ -90,3 +90,6 @@ data/js.json
 
 # Hugo generated resources
 resources/
+
+# Hugo build lock
+.hugo_build.lock
