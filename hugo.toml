@@ -9,6 +9,9 @@ enableRobotsTXT = true
 # Don't do alias assets since Netlify handles that for us
 disableAliases = true
 
+# We don't use tags or categories
+disableKinds = ["taxonomy", "term"]
+
 # Enable gitinfo
 enableGitInfo = true
 
