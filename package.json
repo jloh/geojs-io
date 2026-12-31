@@ -2,7 +2,6 @@
   "name": "geojs-io",
   "version": "1.0.0",
   "description": "GeoJS Website",
-  "main": "gulpfile.js",
   "dependencies": {
     "bulma": "^0.7.2",
     "bulma-prefers-dark": "0.1.0-beta.0"
