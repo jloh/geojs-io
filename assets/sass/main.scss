@@ -1,6 +1,8 @@
 @charset "utf-8";
 
-@use "bulma/sass" with (
+// Only the parts of Bulma we use, in the order bulma/sass/_index.scss loads them. If a Bulma class has no effect,
+// its module probably needs adding here
+@use "bulma/sass/utilities" as bulma with (
   // Keep our colours, Bulma 1 changed these defaults
   $yellow: hsl(48, 100%, 67%),
   $green: hsl(141, 71%, 48%),
@@ -18,21 +20,52 @@
   $family-sans-serif: (BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif),
   // monospace is doubled up to stop browsers shrinking it to 13px
   $family-monospace: (monospace, monospace),
-  $title-weight: 600,
-  $content-heading-weight: 600,
   // Page gutters, $gap also sets the desktop and up breakpoints
-  $gap: 64px,
-  $hero-body-padding-large: 18rem 1.5rem,
-  // Bulma 1 makes both of these link coloured
-  $navbar-burger-color: var(--bulma-text),
-  $breadcrumb-item-active-color: var(--bulma-text-strong),
-  // Bulma 1's outline is black, which leaves the dropdown without an edge in dark mode
-  $navbar-dropdown-boxed-shadow: (0 0.5em 0.5em hsla(0, 0%, 4%, 0.1), 0 0 0 1px var(--bulma-border)),
-  // Bulma 1.0.4's default is the wrong shade in dark mode
-  $input-icon-color: var(--bulma-border),
-  // _utilities.scss has our own spacing helpers with the same names, so don't output Bulma's
-  $spacing-shortcuts: ()
+  $gap: 64px
 );
+@use "bulma/sass/themes";
+@use "bulma/sass/base";
+@use "bulma/sass/elements/box";
+@use "bulma/sass/elements/button";
+@use "bulma/sass/elements/content" with (
+  $content-heading-weight: 600
+);
+@use "bulma/sass/elements/icon";
+@use "bulma/sass/elements/image";
+@use "bulma/sass/elements/loader";
+@use "bulma/sass/elements/table";
+@use "bulma/sass/elements/tag";
+@use "bulma/sass/elements/title" with (
+  $title-weight: 600
+);
+@use "bulma/sass/form/shared" with (
+  // Bulma 1.0.4's default is the wrong shade in dark mode
+  $input-icon-color: var(--bulma-border)
+);
+@use "bulma/sass/form/input-textarea";
+@use "bulma/sass/form/tools";
+// Bulma 1 makes the active breadcrumb and the burger link coloured
+@use "bulma/sass/components/breadcrumb" with (
+  $breadcrumb-item-active-color: var(--bulma-text-strong)
+);
+@use "bulma/sass/components/message";
+@use "bulma/sass/components/navbar" with (
+  $navbar-burger-color: var(--bulma-text),
+  // Bulma 1's outline is black, which leaves the dropdown without an edge in dark mode
+  $navbar-dropdown-boxed-shadow: (0 0.5em 0.5em hsla(0, 0%, 4%, 0.1), 0 0 0 1px var(--bulma-border))
+);
+@use "bulma/sass/components/tabs";
+@use "bulma/sass/grid/columns";
+@use "bulma/sass/layout/container";
+@use "bulma/sass/layout/footer";
+@use "bulma/sass/layout/hero" with (
+  $hero-body-padding-large: 18rem 1.5rem
+);
+@use "bulma/sass/layout/section";
+// Bulma's helpers/spacing is left out as _utilities.scss has our own spacing helpers with the same names
+@use "bulma/sass/helpers/gap";
+@use "bulma/sass/helpers/typography";
+@use "bulma/sass/helpers/visibility";
 @use "syntax";
 @use "utilities";
 @use "fontawesome";
