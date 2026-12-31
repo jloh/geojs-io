@@ -43,7 +43,7 @@ blog_domain = "https://jloh.ghost.io"
 blog_filter = "primary_tag:geojs"
 
 [outputs]
-home = [ "HTML", "RSS", "REDIRECTS", "HEADERS" ]
+home = [ "HTML", "RSS", "REDIRECTS" ]
 
 [mediaTypes]
 [mediaTypes."text/netlify"]
@@ -52,11 +52,6 @@ home = [ "HTML", "RSS", "REDIRECTS", "HEADERS" ]
 [outputFormats.REDIRECTS]
 mediatype = "text/netlify"
 baseName = "_redirects"
-isPlainText = true
-notAlternative = true
-[outputFormats.HEADERS]
-mediatype = "text/netlify"
-baseName = "_headers"
 isPlainText = true
 notAlternative = true
 
