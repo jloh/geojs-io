@@ -1,2 +1,5 @@
-{{- $latest_post := getJSON "https://jloh.co/tags/geojs/latest.json" -}}
-<p class="navbar-text navbar-right">Latest news: <a href="{{ $latest_post.url }}?ref=geojs.io" title="Latest post from the GeoJS blog">{{ $latest_post.title }}</a></p>
+{{- with try (resources.GetRemote "https://jloh.co/tags/geojs/latest.json" | transform.Unmarshal) -}}
+{{- with .Value -}}
+<p class="navbar-text navbar-right">Latest news: <a href="{{ .url }}?ref=geojs.io" title="Latest post from the GeoJS blog">{{ .title }}</a></p>
+{{- end -}}
+{{- end -}}

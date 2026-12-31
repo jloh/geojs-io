@@ -1,3 +1,4 @@
-{{- $options := (dict "targetPath" "css/main.css" "outputStyle" "compressed" "enableSourceMap" true "includePaths" (slice "node_modules/bulma")) -}}
-{{- $style := resources.Get "sass/main.scss" | resources.ToCSS $options | resources.Fingerprint "sha512" -}}
+{{- /* Bulma 0.7 needs @import and uses syntax Dart Sass deprecates, drop both silence options once it's upgraded */ -}}
+{{- $options := (dict "targetPath" "css/main.css" "outputStyle" "compressed" "enableSourceMap" true "includePaths" (slice "node_modules/bulma") "silenceDependencyDeprecations" true "silenceDeprecations" (slice "import")) -}}
+{{- $style := resources.Get "sass/main.scss" | css.Sass $options | resources.Fingerprint "sha512" -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
