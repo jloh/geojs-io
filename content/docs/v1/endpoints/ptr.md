@@ -14,25 +14,18 @@ This endpoint is unique since it doesn't return geographical information about a
 
 ## URIs
 
-{{% table %}}
 | Type  | URI |
 | ----- | --- |
 | Plain text | `https://get.geojs.io/v1/dns/ptr` <br> `https://get.geojs.io/v1/dns/ptr/{ip address}` |
 | JSON  | `https://get.geojs.io/v1/dns/ptr.json` <br> `https://get.geojs.io/v1/dns/ptr/{ip address}.json` |
 | JSONP | `https://get.geojs.io/v1/dns/ptr.js` <br> `https://get.geojs.io/v1/dns/ptr/{ip address}.js` |
 
-{{% /table %}}
-
 ## Query Parameters
-
-{{% table %}}
 
 | Paramater  | Default | Description                        | Endpoint        |
 | ---------- | ------- | ---------------------------------- | --------------- |
 | `ip`       | None    | Allows searching of a specific PTR | All             |
 | `callback` | `ptr`   | JSONP callback                     | `/v1/ip/geo.js` |
-
-{{% /table %}}
 
 ## Examples
 

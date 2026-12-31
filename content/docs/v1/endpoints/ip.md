@@ -13,34 +13,23 @@ This endpoint returns the requesters IP. You can specify a custom callback for t
 
 ## URIs
 
-{{% table %}}
 | Type  | URI |
 | ----- | --- |
 | Plain text | `https://get.geojs.io/v1/ip`      |
 | JSON       | `https://get.geojs.io/v1/ip.json` |
 | JSONP      | `https://get.geojs.io/v1/ip.js`   |
 
-{{% /table %}}
-
 ## Query Parameters
-
-{{% table %}}
 
 | Paramater  | Default | Description                              | Endpoint        |
 | ---------- | ------- | ---------------------------------------- | --------------- |
 | `callback` | `geoip` | JSONP callback                           | `/v1/ip.js` |
 
-{{% /table %}}
-
 ## Properties
-
-{{% table %}}
 
 | Property | Type    | Description   | Example     |
 | ---------| ------- | ------------- | ----------- |
 | `ip`     | String  | Requested IP  | `8.8.8.8`   |
-
-{{% /table %}}
 
 ## Examples
 
