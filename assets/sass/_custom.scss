@@ -20,6 +20,12 @@
     --bulma-danger-l: 51%;
     --bulma-link-on-scheme-l: 63%;
   }
+
+  // Bulma 1 gives boxes the same background as the page
+  .box {
+    --bulma-box-background-color: hsl(0, 0%, 4%);
+    --bulma-box-shadow: 0 2px 3px hsla(0, 0%, 100%, 0.1), 0 0 0 1px hsla(0, 0%, 100%, 0.1);
+  }
 }
 
 // Bulma fiddles with a whole lot of styles so reset them to fix it
