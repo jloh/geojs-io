@@ -9,7 +9,7 @@ menu:
     weight: 250
 ---
 
-I can be contacted at `contact @ geojs . io`, through the [public Gitter room](https://gitter.im/jloh/geojs) or using the contact form!
+I can be contacted at `contact @ geojs . io`, through the [public Gitter room](https://gitter.im/jloh/geojs) or using the contact form! Questions about rate limits, commercial use or storing results are answered in the [FAQ](/docs/faq/).
 
 <div class="tags has-addons pt-1">
   <a href="https://gitter.im/jloh/geojs" title="Chat on the GeoJS Gitter room" class="tags has-addons">
@@ -17,6 +17,10 @@ I can be contacted at `contact @ geojs . io`, through the [public Gitter room](h
     <span class="tag is-primary">on gitter</span>
   </a>
 </div>
+
+{{< message title="Wrong location, ASN or organisation?" type="warning" >}}
+GeoJS can't correct this data, it comes from MaxMind's GeoLite databases. Please [submit a correction or geofeed to MaxMind](https://www.maxmind.com/en/geoip-data-correction-request) instead. GeoJS checks for new data daily, and MaxMind releases location updates on Tuesdays and Fridays.
+{{< /message >}}
 
 <form class="pb-2" name="contact" action="/contact/thanks/" data-netlify-recaptcha="true" data-netlify="true">
   <div class="field">
