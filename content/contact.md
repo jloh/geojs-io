@@ -9,13 +9,10 @@ menu:
     weight: 250
 ---
 
-I can be contacted at `contact @ geojs . io`, through the [public Gitter room](https://gitter.im/jloh/geojs) or using the contact form! Questions about rate limits, commercial use or storing results are answered in the [FAQ](/docs/faq/).
+<div class="mb-1">
 
-<div class="tags has-addons pt-1">
-  <a href="https://gitter.im/jloh/geojs" title="Chat on the GeoJS Gitter room" class="tags has-addons">
-    <span class="tag is-dark">chat</span>
-    <span class="tag is-primary">on gitter</span>
-  </a>
+I can be contacted at `contact @ geojs . io` or using the contact form! Questions about rate limits, commercial use or storing results are answered in the [FAQ](/docs/faq/).
+
 </div>
 
 {{< message title="Wrong location, ASN or organisation?" type="warning" >}}
